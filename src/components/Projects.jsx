@@ -15,7 +15,6 @@ export default function Projects() {
       title: 'Student Information Portal',
       description: 'Console application in C++ for student sign-up, login, and grade management. A demonstration of core object-oriented programming fundamentals.',
       tags: ['C++', 'Console App'],
-      tagClasses: ['tag-blue', 'tag-blue'],
       type: 'proj-cpp',
       image: '/images/sip.png',
       codeUrl: 'https://github.com/ItzyeboiAbraham/C-plus-plus-SIP'
@@ -25,7 +24,6 @@ export default function Projects() {
       title: 'Tic-Tac-Toe',
       description: 'Two-player Tic-Tac-Toe built in vanilla JavaScript. Features turn management, win detection, and a clean reset on a 3×3 grid.',
       tags: ['JavaScript', 'Game'],
-      tagClasses: ['tag-purple', 'tag-purple'],
       type: 'proj-game',
       image: '/images/xoxo.jpg',
       codeUrl: 'https://github.com/ItzyeboiAbraham'
@@ -65,7 +63,7 @@ export default function Projects() {
               <div className="project-body">
                 <div className="project-tags">
                   {project.tags.map((tag, i) => (
-                    <span key={i} className={`tag ${project.tagClasses?.[i] || ''}`}>
+                    <span key={i} className="tag">
                       {tag}
                     </span>
                   ))}

@@ -56,7 +56,9 @@ export default function Navigation() {
           ref={burgerRef}
           className={`burger ${burgerOpen ? 'open' : ''}`} 
           id="burger" 
-          aria-label="Open menu"
+          aria-label={burgerOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={burgerOpen}
+          aria-controls="mobileMenu"
           onClick={toggleMobileMenu}
         >
           <span></span><span></span><span></span>

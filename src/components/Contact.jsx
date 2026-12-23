@@ -1,68 +1,37 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 export default function Contact() {
   const [buttonState, setButtonState] = useState('idle')
-  const [submitBtn, setSubmitBtn] = useState(null)
+  const [statusMessage, setStatusMessage] = useState('')
 
-  useEffect(() => {
-    // Set up form submission handler
-    const form = document.getElementById('contactForm')
-    const btn = document.getElementById('submitBtn')
-    
-    if (!form || !btn) return
-    
-    setSubmitBtn(btn)
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    setButtonState('submitting')
+    setStatusMessage('')
 
-    const handleSubmit = async (e) => {
-      e.preventDefault()
-      
-      const formData = new FormData(form)
-      setButtonState('submitting')
-      btn.disabled = true
-      
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        })
-        
-        if (response.ok) {
-          setButtonState('success')
-          btn.innerHTML = '✅ Message sent!'
-          btn.style.background = '#3EC97A'
-          btn.style.color = '#fff'
-          form.reset()
-          
-          setTimeout(() => {
-            setButtonState('idle')
-            btn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Send message'
-            btn.style.background = ''
-            btn.style.color = ''
-            btn.disabled = false
-          }, 1500)
-        } else {
-          setButtonState('error')
-          btn.innerHTML = '❌ Error sending message'
-          btn.style.background = '#ff6b6b'
-          btn.disabled = false
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          Accept: 'application/json'
         }
-      } catch (error) {
-        setButtonState('error')
-        btn.innerHTML = '❌ Error sending message'
-        btn.style.background = '#ff6b6b'
-        btn.disabled = false
-      }
-    }
+      })
 
-    form.addEventListener('submit', handleSubmit)
-    
-    return () => {
-      form.removeEventListener('submit', handleSubmit)
+      if (!response.ok) {
+        throw new Error(`Contact request failed with status ${response.status}`)
+      }
+
+      setButtonState('success')
+      setStatusMessage('Message sent')
+      form.reset()
+    } catch (error) {
+      console.error('Unable to send contact message.', error)
+      setButtonState('error')
+      setStatusMessage('Could not send message. Please try again.')
     }
-  }, [])
+  }
 
   return (
     <section id="contact">
@@ -121,7 +90,7 @@ export default function Contact() {
           </div>
 
           <div className="contact-form reveal reveal-delay-1">
-            <form action="https://formspree.io/f/xjgzjoqe" method="POST" id="contactForm">
+            <form action="https://formspree.io/f/xjgzjoqe" method="POST" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="field">
                   <label htmlFor="name">Name</label>
@@ -140,10 +109,15 @@ export default function Contact() {
                 <label htmlFor="message">Message</label>
                 <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
               </div>
-              <button type="submit" className="btn-submit" id="submitBtn">
-                <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                Send message
+              <button type="submit" className={`btn-submit ${buttonState}`} disabled={buttonState === 'submitting'}>
+                {buttonState === 'idle' && (
+                  <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                )}
+                {buttonState === 'submitting' ? 'Sending message' : buttonState === 'success' ? 'Message sent' : 'Send message'}
               </button>
+              <p className={`form-status ${buttonState}`} role="status" aria-live="polite" hidden={!statusMessage}>
+                {statusMessage}
+              </p>
             </form>
           </div>
         </div>

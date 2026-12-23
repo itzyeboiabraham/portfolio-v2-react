@@ -17,19 +17,19 @@ export default function About() {
           <div className="about-text reveal">
             <h2>About me</h2>
             <p>
-              I'm <strong>Abraham Tetteh</strong>, a software engineer based in Tema, Ghana. I specialize in web development, information systems, and cross-platform app development.
+              I'm <strong>Abraham Tetteh</strong>, a software engineer based in Tema, Ghana. I specialize software development, information systems, and cross-platform app development.
             </p>
             <p>
-              From business websites to custom CRM tools, I focus on building products that are technically solid and genuinely enjoyable to use. I care deeply about the details, the layout decisions, the interactions, the performance, that turn functional into great.
+              I build apps, sites and custom CRM tools, with attention to the details that make them useful: clear layouts, thoughtful interactions, and reliable performance.
             </p>
             
-            <div className="stats-row" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+            <div className="stats-row">
               <div className="stat-card reveal reveal-delay-1">
                 <div className="stat-num">3+</div>
                 <div className="stat-desc">Projects shipped</div>
               </div>
               <div className="stat-card reveal reveal-delay-2">
-                <div className="stat-num">4+</div>
+                <div className="stat-num">4+</div >
                 <div className="stat-desc">Years building</div>
               </div>
             </div>
