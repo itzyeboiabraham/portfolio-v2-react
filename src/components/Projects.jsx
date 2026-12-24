@@ -3,7 +3,7 @@ export default function Projects() {
     {
       id: 1,
       title: 'Car Dealership Website',
-      description: 'Multi-page responsive e-commerce site for a car dealership, featuring inventory listings, service pages, customer reviews, and contact requests.',
+      description: ' Multi-page responsive car site built with two teammates, extended a tutorial base into a 5-page site with our own homepage, vehiclecards, carousel, login, reviews and contact pages',
       tags: ['HTML', 'CSS', 'JavaScript'],
       type: 'proj-web',
       image: '/images/car-site.png',

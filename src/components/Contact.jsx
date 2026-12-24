@@ -59,7 +59,7 @@ export default function Contact() {
               </div>
               <div className="contact-detail-text">
                 <div className="contact-detail-label">Phone</div>
-                <div className="contact-detail-value">+233 059 627 4392</div>
+                <div className="contact-detail-value">+233 59 627 4392</div>
               </div>
             </a>
 

@@ -6,7 +6,7 @@ export default function Hero() {
           <div>
             <h1>Abraham Tetteh</h1>
             <p className="hero-bio">
-              I build responsive softwares, management systems, and cross-platform apps for businesses and teams.
+              I build responsive software, management systems, and cross-platform apps for businesses and teams.
             </p>
 
             <div className="hero-actions">

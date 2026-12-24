@@ -389,33 +389,6 @@ h2 {
   font-weight: 500;
 }
 
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 32px;
-}
-
-.stat-card {
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.stat-num {
-  color: var(--accent);
-  font-family: var(--font-heading);
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-desc {
-  margin-top: 4px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
 .skills-title {
   margin-bottom: 16px;
   color: var(--text-secondary);

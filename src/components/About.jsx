@@ -22,17 +22,6 @@ export default function About() {
             <p>
               I build apps, sites and custom CRM tools, with attention to the details that make them useful: clear layouts, thoughtful interactions, and reliable performance.
             </p>
-            
-            <div className="stats-row">
-              <div className="stat-card reveal reveal-delay-1">
-                <div className="stat-num">3+</div>
-                <div className="stat-desc">Projects shipped</div>
-              </div>
-              <div className="stat-card reveal reveal-delay-2">
-                <div className="stat-num">4+</div >
-                <div className="stat-desc">Years building</div>
-              </div>
-            </div>
           </div>
 
           <div className="reveal reveal-delay-1">
